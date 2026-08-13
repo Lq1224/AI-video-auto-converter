@@ -1,0 +1,74 @@
+{
+  "name": "newest",
+  "version": 3,
+  "description": "Example quality recipe. Replace reference-specific values with measurements from your own authorized reference video before enabling it in a profile.",
+  "reference_video": {
+    "path": "output/newest.mp4",
+    "sha256": "replace_with_your_reference_video_sha256",
+    "source_artifact": "runs/YOUR_JOB_ID/final.mp4",
+    "duration_seconds": 61.933008,
+    "width": 1080,
+    "height": 1920,
+    "frames_per_second": 60,
+    "audio_sample_rate": 44100,
+    "audio_channels": 2
+  },
+  "recipe": {
+    "voice": {
+      "provider": "elevenlabs-tts",
+      "clone_type": "professional",
+      "provider_asset_id": "set_your_authorized_voice_id_in_profiles_yaml",
+      "model_id": "eleven_multilingual_v2",
+      "output_format": "mp3_44100_192",
+      "seed": 240727,
+      "settings": {
+        "stability": 0.38,
+        "similarity_boost": 1.0,
+        "style": 0.15,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "raw_duration_seconds": 65.155193,
+      "approved_duration_seconds": 61.932993,
+      "global_fit_tempo": 1.052
+    },
+    "delivery": {
+      "style": "continuous natural spoken narration",
+      "natural_sentence_endings": true,
+      "accent": "american_english_with_chinese_accent"
+    },
+    "subtitles": {
+      "source": "transcription of the approved fitted cloned narration",
+      "cue_count": 22,
+      "mode": "burn",
+      "style": "rounded black boxed overlay"
+    },
+    "background_mix": {
+      "separation_provider": "demucs",
+      "separation_model": "htdemucs",
+      "background_gain_db": -3.5,
+      "target_loudness_lufs": -19.0,
+      "target_true_peak_dbfs": -1.5
+    },
+    "lip_sync": {
+      "provider": "wavespeed-sync3-lip-sync",
+      "model": "sync/lipsync-3",
+      "sync_mode": "cut_off",
+      "reference_task_id": "replace_with_your_reference_task_id",
+      "reference_passes": 1
+    },
+    "visual_smoothing": {
+      "required": true,
+      "method": "short post-Sync3 crossfades at generated hard seams",
+      "reference_transition_seconds": 0.1
+    }
+  },
+  "automation_adaptation": {
+    "narration_timing_mode": "continuous",
+    "scene_timed_voice": false,
+    "content_coverage": "Audit every source fact, number, onscreen label, definition, list item, and personal detail before voice or video generation; automatically repair omissions and block publication if the audit still fails.",
+    "subtitle_timing": "Distributed across the measured continuous cloned narration rather than copied from source-language scene windows.",
+    "chunk_seam_smoothing": true,
+    "optional_stage_failure_policy": "Keep every successful newest stage, skip only the failed optional stage, and publish a technically valid best-effort output with warnings."
+  }
+}

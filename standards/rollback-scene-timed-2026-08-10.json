@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "created_at": "2026-08-10T16:00:00+08:00",
+  "description": "Rollback settings captured before continuous narration replaced scene-timed narration.",
+  "restore": {
+    "profiles.yaml": {
+      "voice_profiles.target_voice.metadata.timeline_alignment": {
+        "enabled": true,
+        "minimum_segment_speed": 1.0,
+        "maximum_segment_tempo": 1.12
+      },
+      "voice_profiles.target_voice.metadata.quality_standard": {
+        "require_continuity_context": true,
+        "required_timeline_placement": "centered",
+        "maximum_segment_tempo": 1.12,
+        "maximum_added_silence_seconds": 1.75
+      }
+    },
+    "standards/newest.json": {
+      "version": 1,
+      "automation_adaptation": {
+        "scene_timed_voice": "Retained to prevent narration, scene, and subtitle drift on videos longer than the reference.",
+        "continuity_context": true,
+        "chunk_seam_smoothing": true
+      }
+    },
+    "translation_style": "full-detail-scene-timed-american-v8"
+  }
+}
